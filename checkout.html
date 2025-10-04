@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout | Rykanias</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7f5f2;
+      color: #333;
+    }
+
+    .checkout-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      padding: 3rem 1rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .checkout-form {
+      flex: 1 1 500px;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .checkout-summary {
+      flex: 1 1 300px;
+      background: #fffdfa;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      height: fit-content;
+    }
+
+    .checkout-form h2, .checkout-summary h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #b8860b;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-top: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 8px;
+      border: 1.5px solid #ccc;
+      font-size: 1rem;
+      transition: border 0.2s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #b8860b;
+      outline: none;
+      box-shadow: 0 0 4px rgba(184, 134, 11, 0.2);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 2rem;
+      width: 100%;
+      padding: 1rem;
+      background-color: #b8860b;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #a27608;
+    }
+
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.8rem 0;
+      font-weight: 600;
+    }
+
+    .total {
+      font-size: 1.2rem;
+      color: #000;
+    }
+
+    .coupon-tag {
+      display: inline-flex;
+      align-items: center;
+      background-color: #f0f0f0;
+      border-radius: 25px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .coupon-tag span {
+      margin-left: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: #999;
+    }
+
+    .coupon-tag span:hover {
+      color: #c00;
+    }
+
+    .payment-extra {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background-color: #fcfcfc;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+    }
+
+    .apply-btn {
+  background-color: #b8860b;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.apply-btn:hover {
+  background-color: #a27608;
+  transform: translateY(-1px);
+}
+
+    @media (max-width: 768px) {
+      .checkout-container {
+        flex-direction: column;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="assets/images/L.png" alt="Rykanias Logo" /></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="category.html">Categories</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="checkout-container">
+    <div class="checkout-form">
+      <h2>Billing & Shipping</h2>
+      <form id="checkout-form">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" required />
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required />
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required />
+
+        <label for="address">Shipping Address</label>
+        <textarea id="address" required></textarea>
+
+        <label for="discount-code">Discount Code</label>
+<div style="display: flex; gap: 10px; align-items: center;">
+  <input type="text" id="discount-code" placeholder="Enter code for 10% off" style="flex: 1;" />
+  <button type="button" onclick="applyDiscount()" class="apply-btn">Apply</button>
+</div>
+
+
+        <label for="payment">Payment Method</label>
+        <select id="payment" required>
+          <option value="">Select Payment</option>
+          <option value="cod">Cash on Delivery</option>
+          <option value="jazzcash">JazzCash</option>
+          <option value="easypaisa">EasyPaisa</option>
+          <option value="banktransfer">Bank Transfer</option>
+          <option value="card">Credit/Debit Card</option>
+        </select>
+
+        <div id="easypaisa-fields" class="payment-extra">
+          <label>Easypaisa CNIC</label>
+          <input type="text" id="easypaisa-cnic" />
+          <label>Easypaisa Number</label>
+          <input type="tel" id="easypaisa-number" />
+        </div>
+
+        <div id="jazzcash-fields" class="payment-extra">
+          <label>JazzCash CNIC</label>
+          <input type="text" id="jazzcash-cnic" />
+          <label>JazzCash Number</label>
+          <input type="tel" id="jazzcash-number" />
+        </div>
+
+        <div id="banktransfer-fields" class="payment-extra">
+          <label>Bank Name</label>
+          <input type="text" id="bank-name" />
+          <label>Account Number</label>
+          <input type="text" id="bank-account" />
+        </div>
+
+        <div id="card-fields" class="payment-extra">
+          <label>Card Number</label>
+          <input type="text" id="card-number" />
+          <label>Expiry Date</label>
+          <input type="text" id="card-expiry" />
+        </div>
+
+        <button type="submit" class="btn">Place Order</button>
+      </form>
+    </div>
+
+    <div class="checkout-summary">
+      <h3>Order Summary</h3>
+      <div class="price-line">
+        <span>Subtotal</span>
+        <span id="subtotal">Rs 0</span>
+      </div>
+
+      <div class="price-line" id="discount-tag-line" style="display:none;">
+        <span class="coupon-tag">
+          <span id="applied-code">EXTRA10</span>
+          <span onclick="removeCode()">×</span>
+        </span>
+        <span id="discount">-Rs 0</span>
+      </div>
+
+      <div class="price-line">
+        <span>Delivery Charges</span>
+        <span>Rs 200</span>
+      </div>
+
+      <hr />
+      <div class="price-line total">
+        <span>Total</span>
+        <span id="total">Rs 0</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const discountInput = document.getElementById("discount-code");
+    const subtotalSpan = document.getElementById("subtotal");
+    const discountTagLine = document.getElementById("discount-tag-line");
+    const discountAmountSpan = document.getElementById("discount");
+    const appliedCodeSpan = document.getElementById("applied-code");
+    const totalSpan = document.getElementById("total");
+    const form = document.getElementById("checkout-form");
+    const paymentSelect = document.getElementById("payment");
+    const deliveryCharge = 200;
+
+    const fields = {
+      easypaisa: document.getElementById("easypaisa-fields"),
+      jazzcash: document.getElementById("jazzcash-fields"),
+      banktransfer: document.getElementById("banktransfer-fields"),
+      card: document.getElementById("card-fields")
+    };
+
+    let originalTotal = 0;
+    let discountApplied = false;
+    let discountValue = 0;
+    let finalTotal = 0;
+
+    function calculateTotal() {
+      const cart = JSON.parse(localStorage.getItem("rykaniasCart") || "[]");
+      originalTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      subtotalSpan.textContent = `Rs ${originalTotal.toFixed(0)}`;
+
+      finalTotal = originalTotal;
+      discountValue = discountApplied ? originalTotal * 0.1 : 0;
+      finalTotal -= discountValue;
+      finalTotal += deliveryCharge;
+
+      discountAmountSpan.textContent = `-Rs ${discountValue.toFixed(0)}`;
+      discountTagLine.style.display = discountApplied ? "flex" : "none";
+      totalSpan.textContent = `Rs ${finalTotal.toFixed(0)}`;
+    }
+
+    function applyDiscount() {
+      const code = discountInput.value.trim();
+      if (code) {
+        discountApplied = true;
+        appliedCodeSpan.textContent = code.toUpperCase();
+      } else {
+        discountApplied = false;
+      }
+      calculateTotal();
+    }
+
+    function removeCode() {
+      discountInput.value = "";
+      discountApplied = false;
+      discountTagLine.style.display = "none";
+      calculateTotal();
+    }
+
+    paymentSelect.addEventListener("change", () => {
+      Object.keys(fields).forEach(key => {
+        fields[key].style.display = key === paymentSelect.value ? "block" : "none";
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      calculateTotal();
+
+      const order = {
+        name: document.getElementById("fullname").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        payment: paymentSelect.value,
+        discountCode: discountApplied ? discountInput.value.trim() : null,
+        discountValue: discountApplied ? discountValue.toFixed(0) : "0",
+        deliveryCharge: deliveryCharge.toFixed(0),
+        total: finalTotal.toFixed(0),
+        cart: JSON.parse(localStorage.getItem("rykaniasCart") || "[]"),
+        date: new Date().toISOString()
+      };
+
+      localStorage.setItem("rykaniasOrder", JSON.stringify(order));
+      alert(`Order placed! Total: Rs ${order.total}`);
+      localStorage.removeItem("rykaniasCart");
+      form.reset();
+      discountApplied = false;
+      Object.values(fields).forEach(f => f.style.display = "none");
+      calculateTotal();
+    });
+
+    document.addEventListener("DOMContentLoaded", calculateTotal);
+  </script>
+</body>
+</html>

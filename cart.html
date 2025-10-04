@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Cart | Rykanias</title>
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdfaf7;
+      margin: 0;
+      color: #4a4a4a;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+    a {
+      color: #b8860b;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      background-color: #c49b4e;
+      padding: 0.8rem 1.5rem;
+      box-shadow: 0 3px 10px rgba(184, 134, 11, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar .logo img {
+  height: 75px;
+  padding-top: 10px;
+}
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.8rem;
+      margin: 0;
+      padding: 0;
+      font-weight: 600;
+    }
+    .nav-links li a {
+      font-size: 1rem;
+      padding: 0.4rem 0.6rem;
+      transition: color 0.3s ease;
+    }
+    .nav-links li a:hover {
+      color: #a27608;
+    }
+
+    /* Cart Section */
+    .cart-section {
+      background: white;
+      max-width: 720px;
+      width: 90%;
+      margin: 3rem auto 5rem;
+      padding: 2rem 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 22px rgba(184, 134, 11, 0.18);
+    }
+    .cart-section h2 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 1.8rem;
+      color: #b8860b;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    /* Cart items container */
+    #cart-items {
+      border-top: 2px solid #f0d966;
+      border-bottom: 2px solid #f0d966;
+      padding: 1rem 0;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    /* Individual cart item */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #eee3bb;
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(184, 134, 11, 0.3);
+    }
+    .cart-item-details {
+      flex-grow: 1;
+      font-weight: 600;
+    }
+    .cart-item-details h3 {
+      margin: 0 0 0.3rem 0;
+      font-size: 1.1rem;
+      color: #665900;
+    }
+    .cart-item-details p {
+      margin: 0;
+      font-weight: 500;
+      color: #7b6f00;
+    }
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .cart-item-qty button {
+      background-color: #b8860b;
+      border: none;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+    }
+    .cart-item-qty button:hover {
+      background-color: #a27608;
+    }
+
+    /* Total & checkout */
+    #cart-total {
+      font-size: 1.5rem;
+      color: #b8860b;
+      font-weight: 700;
+    }
+    .cart-section p strong {
+      display: block;
+      margin: 1.5rem 0 2rem;
+      text-align: right;
+    }
+    .btn {
+      display: block;
+      background-color: #b8860b;
+      color: white;
+      padding: 14px 0;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      box-shadow: 0 5px 16px rgba(184, 134, 11, 0.4);
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background-color: #a27608;
+      box-shadow: 0 7px 22px rgba(162, 118, 8, 0.6);
+    }
+
+    /* Responsive */
+    @media (max-width: 540px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cart-item img {
+        width: 100%;
+        height: auto;
+      }
+      .cart-item-qty {
+        margin-top: 0.7rem;
+      }
+      .cart-section {
+        width: 95%;
+        padding: 1.5rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="assets/images/L.png" alt="Rykanias Logo" /></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="category.html">Categories</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="cart-section">
+    <h2>Your Cart</h2>
+    <div id="cart-items">
+      <!-- Cart items will be dynamically injected here -->
+    </div>
+    <p><strong>Total: <span id="cart-total">Rs 0</span></strong></p>
+    <a href="checkout.html" class="btn">Proceed to Checkout</a>
+  </section>
+
+  <div id="footer-container"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
